@@ -167,6 +167,14 @@ add({n:"1-2-2 Half-Court Trap",sec:"press",type:"press",call:"1-2-2",
 // ============================== PRESS BREAKS ==============================
 PB.push({n:"1-3-1 Press (Spectres)",sec:"press",alias:true});
 PB.push({n:"Flex Offense",sec:"spectres",alias:true});
+PB.push({n:"Pistol – PnR to High-Low",sec:"spectres",alias:true});
+// 5-Out hand-off and screen away as Spectres offence, built from the drills (same diagrams and animation)
+[["5-Out Hand-Off","5-Out Hand-Off (Spectres offense)","HAND-OFF","Inside our 5-Out: use the dribble hand-off to attack, and keep it going left and right."],
+ ["5-Out Screen Away","5-Out Screen Away (Spectres offense)","SCREEN AWAY","Inside our 5-Out: pass, then screen away for a teammate instead of cutting."]].forEach(([dn,n,call,when])=>{
+  const d=(window.DRILLS||[]).find(x=>x.n===dn);if(!d)return;
+  add({n,sec:"spectres",type:"offense",call,when,s:d.s,d:d.d,counters:"",k:d.k,links:[dn,"5-Out Motion","Screening Fundamentals"]});
+  if(P[dn])P[n]=P[dn];
+});
 PB.push({n:"Dragon (Spectres press break)",sec:"break",alias:true},{n:"V (Spectres press break)",sec:"break",alias:true});
 
 add({n:"1-4 Flat vs Man Press",sec:"break",type:"break",call:"FLAT",
