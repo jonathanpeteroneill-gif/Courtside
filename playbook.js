@@ -168,6 +168,7 @@ add({n:"1-2-2 Half-Court Trap",sec:"press",type:"press",call:"1-2-2",
 PB.push({n:"1-3-1 Press (Spectres)",sec:"press",alias:true});
 PB.push({n:"Flex Offense",sec:"spectres",alias:true});
 PB.push({n:"Pistol – PnR to High-Low",sec:"spectres",alias:true});
+PB.push({n:"Chin",sec:"spectres",alias:true});
 // 5-Out hand-off and screen away as Spectres offence, built from the drills (same diagrams and animation)
 [["5-Out Hand-Off","5-Out Hand-Off (Spectres offense)","HAND-OFF","Inside our 5-Out: use the dribble hand-off to attack, and keep it going left and right."],
  ["5-Out Screen Away","5-Out Screen Away (Spectres offense)","SCREEN AWAY","Inside our 5-Out: pass, then screen away for a teammate instead of cutting."]].forEach(([dn,n,call,when])=>{

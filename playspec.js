@@ -59,7 +59,7 @@
     s: "1 (ball) right slot, 2 left slot, 3 left wing, 5 right elbow (high post), 4 right wing.",
     k: "Sharp passes, catch facing the rim|2 sprints through to the corner and stays spaced|3 can rip and attack left on the catch: no baseline help|5 screens three times: curl, down screen, step-up. Wide base, then go straight to the next job|4 waits for the screen, then curls tight, shoulder to shoulder|Step-up: screen the back of x1 so a switch leaves the defender on the wrong side|5 reverse pivots and seals low, big target",
     counters: "They go under the curl screen: 4 pops to the elbow for the shot|They switch the step-up screen: 5 seals the smaller defender for the high-low|Help comes from the left: 1 or 4 swings it to 3, or 3 to 2 in the corner",
-    links: ["Screening Fundamentals","Elbow Screen Reads 2v2","Pick & Roll Basics","High-Low Entry 2v2"],
+    links: ["Learning Chin","Screening Fundamentals","Elbow Screen Reads 2v2","Pick & Roll Basics","High-Low Entry 2v2"],
     players: { "1": {at:[31,30], ball:true}, "2": {at:[19,30]}, "3": {at:[8,24]}, "5": {at:[34,19]}, "4": {at:[44,20]} },
     phases: [
       { title: "Entry and reversal", note: "1 passes to 2 · 2 reverses it to 3 on the left wing · 2 sprints through to the left corner · 1 cuts down the lane to the right block · 3 can rip and attack left on the catch: no baseline help",
@@ -139,6 +139,7 @@
   window.specToFrames = toFrames;
   SPECS.forEach(spec=>{
     window.PLAYS[spec.n]=toFrames(spec);
+    if(spec.n==="Chin")window.PLAYS["Learning Chin"]=window.PLAYS[spec.n]; // the teaching drill uses the same diagrams
     if(!window.PLAYBOOK.some(p=>p.n===spec.n&&!p.alias)){
       window.PLAYBOOK.push({n:spec.n,sec:spec.sec,type:spec.type,call:spec.call,when:spec.when,s:spec.s,
         d:spec.phases.map(ph=>`${ph.title}: ${ph.note}`).join("|"),counters:spec.counters||"",k:spec.k||"",links:spec.links||[]});
