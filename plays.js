@@ -570,6 +570,41 @@ def("51s (Block to Block)",
  F("Defensive slide lane line to lane line · touch the line each time · 51 touches in 2:00",[X(18,9),X(18,14),X(18,19),M(19.5,8,31.5,8),M(31.5,10,19.5,10),T(25,30,"51 touches in 2 minutes"),T(25,35,"Stay low · never cross your feet")]));
 def("15s (Block to Block)",
  F("Defensive slide lane line to lane line · touch the line each time · 15 touches in 30 seconds, 3 rounds",[X(18,9),X(18,14),X(18,19),M(19.5,8,31.5,8),M(31.5,10,19.5,10),T(25,30,"15 touches in 30 seconds · 3 rounds"),T(25,35,"Stay low · never cross your feet")]));
+def("Snatch-Back & Go",
+ F("Attack the cone, then two hard snatch-back dribbles",[...OB(25,43),Q(25,46,0,1.8,2),K(25,27),D(25,41.5,25,30),D(26.5,30.5,27.5,35.5),T(38,33,"snatch back · eyes up")]),
+ F("Re-attack with a move and finish",[...OB(27.5,35.5),K(25,27),D(27,34,22,28,23,12),SH(23,10),T(38,33,"cross · between · behind")]));
+def("Contact Dribble with Pads",F("Dribble up the cones · partner bumps you with the pad · ball on the far side",[K(12,40),K(12,31),K(12,22),K(12,13),...OB(14,44),O(9,44,"P"),D(14,42,15,35,13,27,15,19,13,11),M(9,42,9,30,9,20,9,12),T(32,30,"arm bar · stay low · eyes up")]));
+def("Weak Hand Gauntlet",F("Weak hand only through the zig-zag · weak-hand layup",[K(14,38),K(32,31),K(16,24),K(32,17),...OB(25,44),Q(25,47,0,1.6,2),D(23.5,42.5,15,36,31,30,17,23,31,16,28,9),SH(28,8),T(42,40,"weak hand only")]));
+def("Dribble Tag in the Key",F("Keep your dribble · tip other balls out of the key",[...OB(20,6),...OB(30,8),...OB(22,14),...OB(31,15),...OB(25,11),D(21.5,7.5,24,9),D(29,9.5,27,12),T(25,28,"lose it: 10 pounds each hand, back in")]));
+def("Mirror Dribble",F("Leader does a move · partner copies it, eyes up · swap every 30 s",[...OB(15,20,"L"),...OB(15,28,"M"),...OB(35,20,"L"),...OB(35,28,"M"),T(25,38,"call the move as you do it")]));
+def("Pivot Out of Pressure",
+ F("Jump stop · defender pressures · front and reverse pivots to protect the ball",[...OB(25,24),X(25,20.5),O(9,26,"2"),T(25,33,"pivot foot stays down")]),
+ F("Teammate V-cuts to get open · pass away from the defender",[...OB(25,24),X(24,21),O(9,26,"2"),M(10,24.8,15,17,9,21),PS(23.5,24.5,10.5,21.5)]));
+def("First Step Attack Series",
+ F("Jab and go: straight-line drive past the cone",[...OB(42,22),K(37.5,19),Q(45,25,1.6,1.6,2),D(40.5,20.5,38,14,32,8),SH(31,7)]),
+ F("Crossover step or rip-through: attack the other way",[...OB(42,22),K(37.5,19),Q(45,25,1.6,1.6,2),D(40.5,21.5,35,22,28,15,26,9),SH(26,8),T(25,38,"2 dribbles max")]));
+def("Stride Stop vs Hop Pull-Ups",
+ F("Right elbow: 1-2 stride stop, inside foot first, pull up",[...OB(25,32),Q(25,35,0,1.8,2),D(26,30.5,30,25,33,20),SH(33,19),T(40,28,"1-2")]),
+ F("Left elbow: hop stop, two feet together, pull up",[...OB(25,32),Q(25,35,0,1.8,2),D(24,30.5,20,25,17,20),SH(17,19),T(10,28,"hop")]));
+def("Cut, Plant, Push Box",F("Sprint, plant the outside foot, push off · V-cut and L-cut",[K(15,14),K(35,14),K(35,32),K(15,32),O(15,36),M(15,34.5,34,32,33,16,16,16,17,30),T(25,40,"plant · sink · push")]));
+def("Drop Step & Recover",F("Slide cone to cone · on the point: drop step, sprint two steps, sit back down",[K(12,40),K(36,32),K(14,23),K(36,14),X(12,43),C(43,40),M(13,42,35,33.5,15,24.5,35,15.5),T(25,8,"open the hip · never cross your feet")]));
+def("Figure 8 & Wraps Series",F("Wraps, figure 8 through the legs, spider dribble",[...OB(15,22),...OB(25,22),...OB(35,22),...OB(20,32),...OB(30,32),T(25,42,"fingertips · eyes up")]));
+def("Dribble & Pass Partner",F("Keep your dribble and swap balls with your partner",[...OB(18,24),...OB(32,24),PS(19.5,23,30.5,23),PS(30.5,25.5,19.5,25.5),T(25,36,"dribble stays alive")]));
+def("Escape Moves vs Pressure",F("Pressure comes · escape (retreat, spin, behind) · attack the middle",[...OB(44,42),X(41,36),D(44,40.5,45,34,40,30,30,22,26,10),SH(26,9),T(14,38,"escape, then go")]));
+def("Fewest Dribbles Full Court",F("Speed dribble the full court · count the dribbles",[...OB(90,25),D(88.5,25,60,22,30,25,10,25),SH(7,25),T(47,40,"push it out in front")],true));
+def("In-and-Out Series",F("In-and-out at each cone, then go",[K(25,36),K(25,27),K(25,18),K(25,9),...OB(25,44),D(25,42.5,27,37,24,32,27,28,24,23,27,19,24,14,27,10),T(40,26,"in · out · go")]));
+def("60-Second Handle Challenge",F("10 seconds each move · count clean reps",[...OB(15,22),...OB(25,22),...OB(35,22),["c",25,36],T(25,42,"pound · cross · between · behind · spider")]));
+def("Sideline-to-Sideline 1v1",F("Get to the other sideline in the lane · defender cuts off the angle",[K(1,18),K(1,30),K(49,18),K(49,30),...OB(3,24),X(12,24),D(4.5,24,15,20,28,27,46,24),T(25,40,"change speed · protect the ball")]));
+def("Spin & Re-attack",F("Attack the cone, spin off it, finish",[K(25,24),...OB(26,40),D(26,38.5,25.5,27,23,25,22,18,24,10),SH(24,9),T(38,30,"pull · pivot · go")]));
+def("Footwork Lines Warm-Up",F("Out to halfway and back: knees, slides, stops and pivots",[O(10,1),O(20,1),O(30,1),O(40,1),M(10,2.5,10,44),M(20,2.5,20,44),M(30,2.5,30,44),M(40,2.5,40,44),T(25,24,"land balanced · pivot foot down")]));
+def("Catch Footwork: Hop vs 1-2",F("Cut to the wing · catch with a hop or 1-2 · shoot",[O(42,30,"S"),...OB(25,4,"P"),M(42,28.5,38,22),PS(26.5,5.5,37,20.5),SH(38,21),T(25,38,"feet ready before the ball")]));
+def("T-Drill Agility",F("Sprint, slide left, slide right, slide back, backpedal",[K(25,40),K(25,25),K(15,25),K(35,25),O(25,43),M(25,41.5,25,26.5),M(23.5,25,16.5,25),M(16.5,24,33.5,24),M(33.5,26,26.5,26),M(25,27,25,38.5),T(25,12,"never cross your feet")]));
+def("Star Drill",F("Coach points · sprint, slide or backpedal to the cone and back",[K(25,25),K(25,14),K(35,20),K(32,33),K(18,33),K(15,20),O(25,27),["c",25,43],M(26.5,26,33.5,21),T(25,8,"react · plant · push")]));
+def("Side-Step & Step-Through",F("Shot fake at the cone · side-step and shoot, or step through to the rim",[...OB(40,22),K(36.5,19.5),M(41,23.5,45,24),SH(45,23.5),T(25,38,"fake · step · shoot")]),
+ F("Or step through past the cone and finish",[...OB(40,22),K(36.5,19.5),D(38.5,21.5,34,15,29,8),SH(28,7),T(25,38,"through the hip · ball high")]));
+def("Pro Hop Finishes",F("Drive at the cone · pro hop around it · two-foot finish",[K(20,12),...OB(25,36),D(25,34.5,22,22,22,15),M(22,15,27,10),SH(27,8),T(40,28,"chin it · land low · explode")]));
+def("Quick Feet Line Hops",F("Fast hops over the line: forward/back, side to side, one foot, scissors",[O(12,28),O(20,28),O(28,28),O(36,28),T(25,38,"small, fast hops")]));
+def("Rip & Reverse Pivot Outlet",F("Rebound, chin it, reverse pivot away from the pressure, outlet",[O(24,8,"R"),["c",28,16],O(45,20,"O"),B(25.5,6.5),PS(26,8,43.5,19),M(45,21.5,45,30),T(25,36,"chin · pivot · outlet")]));
 def("Pre-Game Warm-Up Routine",F("Jog and dynamic movement",lanes([12,25,38],2,45),1),F("Layups, partner shooting, closeouts, free throws, huddle",[...OB(42,22,"S"),D(41,20,30,9),SH(29,8),O(9,22,"R"),M(10,20,21,9),C(25,35),T(25,43,"Same routine every game")]));
 def("Skills Testing (PBs)",F("Stations: 17s, 24 in 2, 5-spot shooting, free throws, lane slides",[["R",3,14,20,13,"17s"],["R",27,14,20,13,"24 in 2"],["R",3,31,20,13,"5-spot"],["R",27,31,20,13,"FTs + slides"],T(25,49,"Record scores in the Term tab")]));
 })();
