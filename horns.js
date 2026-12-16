@@ -1,235 +1,301 @@
-// Horns series: one look, many actions. Built with the playspec format (see playspec.js).
-// Every play starts from the same Horns alignment, so the defence can't tell what's coming:
-//   1 (ball) top of the key · 4 left elbow · 5 right elbow · 2 left corner · 3 right corner
+// Horns series, as taught in The Film Room's "How to Score Using the Horns Series" (https://youtu.be/Cva0AB_hPFE).
+// Built with the playspec format (see playspec.js).
+// Video alignment: 1 (ball) on top above the screeners · 4 and 5 at the elbows EXTENDED, out at the three-point line ·
+// 2 and 3 deep in the corners. Plays are drawn to one side. Every one can be run to the other side.
 (function(){
   const SECS = window.PLAYBOOK_SECTIONS = window.PLAYBOOK_SECTIONS || [];
   if(!SECS.some(s=>s.k==="horns")) SECS.splice(Math.max(SECS.length-1,0),0,{k:"horns",label:"Horns series"});
 
-  // Shared alignment
-  const HORNS = () => ({ "1": {at:[25,32], ball:true, role:"PG"}, "4": {at:[17,19]}, "5": {at:[33,19]}, "2": {at:[3,4]}, "3": {at:[47,4]} });
-  const SETUP = "Horns: 1 (ball) at the top of the key, 4 on the left elbow, 5 on the right elbow, 2 in the left corner, 3 in the right corner.";
+  const TOP=[25,35], L=[16,27], R=[34,27], LC=[3,4], RC=[47,4];
+  const HORNS = () => ({ "1": {at:TOP, ball:true, role:"PG"}, "4": {at:L}, "5": {at:R}, "2": {at:LC}, "3": {at:RC} });
+  const SETUP = "Horns: 1 (ball) on top, above the screeners. 4 and 5 at the elbows extended, out at the three-point line. 2 and 3 deep in the corners.";
   const H = [];
 
-  // Intro card shown at the top of the Horns series section
   window.HORNS_INTRO = {
     video: {title:"The Film Room: How to Score Using the Horns Series", url:"https://youtu.be/Cva0AB_hPFE"},
     why: [
-      "One look, many plays. Every Horns action starts from the same shape, so the defence can't load up early. The call decides what happens next.",
-      "Two screeners, two sides. The ball handler can use either elbow, so the defence can't just force one way.",
-      "The corners are full, so the help is far away. Corner defenders who help on the roll leave an open corner three.",
-      "Bigs at the elbows are playmakers. An elbow catch opens flares, down screens, back cuts and high-low passes.",
-      "The middle and the rim are empty. That leaves room for the roll, the slip and the backdoor."
+      "It's versatile: many scoring options come out of one formation.",
+      "The defence can't tell which play is coming from the line-up.",
+      "It's built for teams that want to run ball screens: a screener on both sides, so 1 can pick either way.",
+      "Two screeners stand wide at the three-point line and the corners are full, so the gaps to drive are big and the help has a long way to come."
     ],
     rules: [
-      "Get into the shape fast: bigs sprint to the elbows, shooters stay deep in the corners",
-      "Corners only leave the corner if the play tells them to",
-      "Every screen: wide base, hold it, then roll, pop or slip. Never stand still",
-      "First read is always the rim, then the shot, then the swing"
+      "Make two guard one: draw two defenders to the ball, then move it",
+      "Read the screener's defender first: he sinks, so pull up or shoot the three. He hedges, so two are on the ball and you move it",
+      "Then read the back two (the tag men): nobody covers the paint, hit the roller. The tag drops on the roll, throw it back to the shake",
+      "Shake = the second big lifts behind the play for the throwback. Corners stay deep",
+      "Twist makes a double gap: the false action first, then the real screen. Now the tags have to sort out who helps"
     ],
-    order: "Teach it in this order: Pick Choice → Flare → Down → UCLA → Hand-off → Twist → Spain (Rep / Elite)."
+    order: "Teach it in this order: Roll & Shake → Twist → X-Horns → Flare → Elbow entries (Wide Pindown, Zoom) → the Twist and Flare options."
   };
 
+  // 1. Base Horns: roll and shake
   H.push({
-    n: "Horns – Pick Choice", sec: "horns", type: "offense", call: "HORNS",
-    when: "The base play and the one to teach first. 1 picks either elbow screen. One big rolls and one pops, so the defence has to guard the rim and the three at the same time.",
-    s: "Start from a spread look: 4 and 5 on the blocks, 2 and 3 in the corners, 1 bringing the ball up. Bigs flash to the elbows as 1 arrives.",
-    k: "Bigs sprint to the elbows and are set before 1 reaches the top|1 reads the defence first and goes away from the help|Roller goes straight to the rim, hands ready|Popper lifts above the three-point line, feet set|Corners stay deep: that's what keeps the help away|1 comes off the screen shoulder to shoulder, no gap",
-    counters: "They hedge hard: 5 slips early to the rim|They switch: 1 attacks the big, or 5 seals the guard|The corner defender tags the roller: kick to the corner for three|They ice the screen: 1 rejects it and goes the other way, or call Horns Twist",
+    n: "Horns – Roll & Shake", sec: "horns", type: "offense", call: "HORNS",
+    when: "The base play. Both bigs offer a ball screen and 1 picks a side. The screener rolls and the other big shakes up behind the play. 1 reads the screener's defender first, then the two back defenders.",
+    s: SETUP,
+    k: "Bigs set the screens at the arc, wide apart, not at the elbows|1 picks the side: go away from where the help is|Screener rolls hard to the rim|The other big shakes: lifts behind the play into the space on top, ready to shoot|Corners stay deep, so the tag men have a long way to help",
+    counters: "The screener's defender sinks (drop): 1 pulls up for the mid-range or the three|He hedges: two are on the ball, so move it to the roller or the shake|The tag man comes down to the roller: throw it back to the shake for three|Nobody covers the paint: hit 5 rolling",
     links: ["Horns Set & Counters","Pick & Roll Basics","Pick & Roll Reads vs Coverage","Screening Fundamentals"],
-    players: { "1": {at:[25,42], ball:true, role:"PG"}, "4": {at:[18,8]}, "5": {at:[32,8]}, "2": {at:[3,4]}, "3": {at:[47,4]} },
-    phases: [
-      { title: "Into Horns", note: "1 dribbles up to the top · 4 and 5 flash from the blocks to the elbows · 2 and 3 stay deep in the corners",
-        actions: [
-          {type:"dribble", p:"1", to:[[25,32]], at:0, dur:1.6},
-          {type:"cut", p:"4", to:[[17,19]], at:0.3, dur:1.2},
-          {type:"cut", p:"5", to:[[33,19]], at:0.3, dur:1.2} ] },
-      { title: "Ball screen", note: "5 steps up and screens 1's defender · 1 comes off it to the right · 5 rolls to the rim · 4 pops to the top · READ 1: hit the roller · READ 2: corner three if 3's defender helps",
-        actions: [
-          {type:"screen", p:"5", to:[29,29], at:0, dur:0.8},
-          {type:"dribble", p:"1", to:[[32,28],[37,23]], at:0.9, dur:1.4},
-          {type:"cut", p:"5", to:[[29,18],[27,9]], at:1.2, dur:1.4},
-          {type:"cut", p:"4", to:[[18,26],[21,31]], at:1.0, dur:1.3},
-          {type:"read", from:"1", to:"5", label:"Option 1: roller"},
-          {type:"read", from:"1", to:"3"} ] },
-      { title: "Pop and swing", note: "4's defender helps on the roll: 1 passes to 4 at the top · READ 3: 4 shoots, or attacks the closeout · 5 seals for the high-low",
-        actions: [
-          {type:"pass", from:"1", to:"4", at:0},
-          {type:"cut", p:"5", to:[[23,10]], at:0.3, dur:0.8},
-          {type:"seal", p:"5"},
-          {type:"shot", p:"4", at:1.2},
-          {type:"label", at:[12,37], text:"Option 3: popper shoots"} ] }
-    ]
-  });
-
-  H.push({
-    n: "Horns – Flare", sec: "horns", type: "offense", call: "HORNS FLARE",
-    when: "To get your best shooter a three. 1 enters to the elbow and gets a flare screen, and the screener dives when the defence switches or goes under.",
-    s: SETUP,
-    k: "Entry pass to 5's outside hand, 5 catches and turns to face the rim|1 sets up the flare: step in first, then fade wide|4 screens the inside of 1's defender, with the back to the ball|1 catches with feet set and shoots|4 dives hard after the screen, hands up",
-    counters: "They switch the flare: 4 dives, 5 hits 4 high-low|1's defender cheats over the screen: 1 curls back to the rim|They deny the elbow entry: 5 goes backdoor, or run Horns Pick Choice",
-    links: ["Horns Set & Counters","Screening Fundamentals","Elbow Screen Reads 2v2","High-Low Entry 2v2"],
     players: HORNS(),
     phases: [
-      { title: "Elbow entry", note: "1 passes to 5 on the right elbow · 5 catches and faces the rim",
+      { title: "Pick a side", note: "5 sets a ball screen at the arc · 1 comes off it to the right · READ the screener's defender: he sinks, pull up · he hedges, move it",
         actions: [
-          {type:"pass", from:"1", to:"5", at:0.2} ] },
-      { title: "Flare screen", note: "4 steps up and sets a flare screen on 1's defender · 1 fades to the left wing · 4 dives to the rim · READ 1: flare three · READ 2: screener dives",
+          {type:"screen", p:"5", to:[28.5,33], at:0, dur:0.8},
+          {type:"dribble", p:"1", to:[[31,32],[37,25]], at:0.9, dur:1.4},
+          {type:"label", at:[25,44], text:"Sinks: pull up · Hedges: move it"} ] },
+      { title: "Roll and shake", note: "5 rolls to the rim · 4 shakes up behind the play to the top · 2 and 3 stay deep · READ the back two: nobody in the paint, hit the roller",
         actions: [
-          {type:"screen", p:"4", to:[20,28], at:0, dur:0.8},
-          {type:"cut", p:"1", to:[[22,34],[13,31],[7,25]], at:0.7, dur:1.4},
-          {type:"cut", p:"4", to:[[21,17],[22,9]], at:1.5, dur:1.1},
-          {type:"read", from:"5", to:"1", label:"Option 1: flare three"},
-          {type:"read", from:"5", to:"4", label:"Option 2: dive"} ] },
-      { title: "Shoot", note: "5 skips it to 1 on the left wing · 1 shoots",
-        actions: [
-          {type:"pass", from:"5", to:"1", at:0},
-          {type:"shot", p:"1", at:0.8} ] }
-    ]
-  });
-
-  H.push({
-    n: "Horns – Down", sec: "horns", type: "offense", call: "HORNS DOWN",
-    when: "Gets a corner shooter a catch on the move. The screener is left with a mismatch inside, which sets up a post feed.",
-    s: SETUP,
-    k: "4 catches at the elbow and faces up, and is a threat to shoot or drive|3 walks the defender down, then sprints up off the screen|5 screens the defender, not a spot: hit them, hold it|Screener seals straight after the screen. The second option is usually open|1 fills the left slot to keep the floor balanced",
-    counters: "3's defender trails over the screen: 3 curls to the rim|They go under the screen: 3 shoots or pops wider|They switch the down screen: 5 seals the smaller defender, post feed",
-    links: ["Horns Set & Counters","Screening Fundamentals","Post Seal & Duck-in","High-Low Entry 2v2"],
-    players: HORNS(),
-    phases: [
-      { title: "Elbow entry", note: "1 passes to 4 on the left elbow · 1 slides to the left slot",
-        actions: [
-          {type:"pass", from:"1", to:"4", at:0},
-          {type:"cut", p:"1", to:[[13,30]], at:0.6, dur:1.0} ] },
-      { title: "Down screen", note: "5 sets a down screen for 3 · 3 sprints up off it to the right wing · READ 1: 4 hits 3 for the shot",
-        actions: [
-          {type:"screen", p:"5", to:[42,11], at:0, dur:0.9},
-          {type:"cut", p:"3", to:[[46,12],[42,24]], at:0.9, dur:1.2},
-          {type:"read", from:"4", to:"3", label:"Option 1: catch and shoot"} ] },
-      { title: "Seal and feed", note: "4 passes to 3 · 5 seals on the right block · READ 2: 3 feeds the post, or 4 drops it in high-low",
-        actions: [
-          {type:"pass", from:"4", to:"3", at:0},
-          {type:"cut", p:"5", to:[[33,9]], at:0.3, dur:0.7},
-          {type:"seal", p:"5"},
-          {type:"pass", from:"3", to:"5", at:1.3},
-          {type:"shot", p:"5", at:2.0},
-          {type:"label", at:[37,16], text:"Option 2: post feed"} ] }
-    ]
-  });
-
-  H.push({
-    n: "Horns – UCLA", sec: "horns", type: "offense", call: "HORNS UCLA",
-    when: "Punishes a guard defender who watches the ball. 1 enters to the elbow and cuts off a back screen to the rim. The screener then pops to the top for the next action.",
-    s: SETUP,
-    k: "Pass and cut straight away. The cut is open in the first second|1 sets up the cut: step left, then cut hard off 5's shoulder|5 holds the back screen still (no moving screens), then pops to the top|4 hits 1 with a bounce or lob pass ahead of the cut|If nothing is open, 1 posts up small on the right block",
-    counters: "They switch the back screen: 1 seals the big on the block|1's defender jumps under: 1 cuts over the top to the elbow, catch and shoot|The pop is denied: 4 dribbles at 5 for a hand-off",
-    links: ["Horns Set & Counters","Cutting Series: 6 Cuts","Backdoor Cuts","Screening Fundamentals"],
-    players: HORNS(),
-    phases: [
-      { title: "Elbow entry", note: "1 passes to 4 on the left elbow · 1 takes one jab step to the left to set up the cut",
-        actions: [
-          {type:"pass", from:"1", to:"4", at:0},
-          {type:"cut", p:"1", to:[[22,31]], at:0.6, dur:0.6} ] },
-      { title: "UCLA cut", note: "5 sets a back screen at the right elbow · 1 cuts off 5's shoulder to the rim · READ 1: 4 hits 1 for the layup",
-        actions: [
-          {type:"screen", p:"5", to:[30,24], at:0, dur:0.6},
-          {type:"cut", p:"1", to:[[28,25],[29,17],[28,9]], at:0.7, dur:1.3},
-          {type:"read", from:"4", to:"1", label:"Option 1: UCLA layup"} ] },
-      { title: "Pop and post", note: "5 pops to the top · 4 passes to 5 · 1 seals small on the right block · READ 2: 5 feeds 1, or 5 shoots / attacks",
-        actions: [
-          {type:"cut", p:"5", to:[[26,31]], at:0, dur:1.0},
-          {type:"cut", p:"1", to:[[32,9]], at:0.3, dur:0.6},
-          {type:"pass", from:"4", to:"5", at:1.1},
-          {type:"seal", p:"1"},
-          {type:"read", from:"5", to:"1", label:"Option 2: post up"} ] }
-    ]
-  });
-
-  H.push({
-    n: "Horns – Hand-off", sec: "horns", type: "offense", call: "HORNS GET",
-    when: "When they deny ball screens or switch everything. The big dribbles to a wing for a hand-off, then rolls. Backdoor is built in for an overplaying defender.",
-    s: SETUP,
-    k: "1 enters to 5 and cuts away to the left slot to clear the side|3 lifts up from the corner and waits. Time it with 5's dribble|5 hands it off with the body as the screen, then rolls straight to the rim|3 turns the corner tight to 5's hip and attacks downhill|4 stays at the left elbow for the high-low, 2 spaced in the corner",
-    counters: "3's defender jumps the hand-off: 3 goes backdoor, 5 bounce passes|3's defender goes under: 3 pulls up for the shot behind 5|They switch: 5 keeps it and drives (turn-down), or rolls on the smaller player",
-    links: ["Horns Set & Counters","Dribble Hand-off Series","Backdoor Cuts","Pick & Roll Basics"],
-    players: HORNS(),
-    phases: [
-      { title: "Entry and clear", note: "1 passes to 5 on the right elbow · 1 cuts away to the left slot",
-        actions: [
-          {type:"pass", from:"1", to:"5", at:0},
-          {type:"cut", p:"1", to:[[14,31]], at:0.6, dur:1.2} ] },
-      { title: "Hand-off", note: "5 dribbles at the right wing · 3 lifts from the corner · 5 hands it to 3 · 3 attacks the middle · 5 rolls · READ 1: 3 drives or pulls up · READ 2: hit 5 rolling",
-        actions: [
-          {type:"dribble", p:"5", to:[[39,22]], at:0, dur:1.1},
-          {type:"cut", p:"3", to:[[46,14],[43,23]], at:0, dur:1.2},
-          {type:"pass", from:"5", to:"3", at:1.3},
-          {type:"dribble", p:"3", to:[[38,27],[30,24]], at:1.6, dur:1.3},
-          {type:"cut", p:"5", to:[[34,15],[29,8]], at:1.8, dur:1.2},
-          {type:"read", from:"3", to:"5", label:"Option 2: roller"} ] },
-      { title: "High-low or kick", note: "The help comes from 4's man: 3 hits 4 at the elbow · 4 drops it to 5 high-low · or 3 kicks to 2 in the left corner",
-        actions: [
-          {type:"pass", from:"3", to:"4", at:0},
-          {type:"seal", p:"5"},
-          {type:"pass", from:"4", to:"5", at:0.9},
-          {type:"shot", p:"5", at:1.6},
-          {type:"read", from:"3", to:"2"} ] }
-    ]
-  });
-
-  H.push({
-    n: "Horns – Twist", sec: "horns", type: "offense", call: "HORNS TWIST",
-    when: "Beats teams that ice or hedge the first ball screen. The second big re-screens the other way, so 1 gets downhill to the open side of the floor.",
-    s: SETUP,
-    k: "1 goes at the first screen like it's real, then pulls it back|5 rolls through and clears to the right short corner|4 sprints over to re-screen, facing the sideline 1 is going back to|1 comes off tight and attacks downhill, the defence is now turned around|4 rolls to the rim. Read the roll first, then the kick",
-    counters: "They switch both screens: 4 rolls on the smaller defender|The help leaves the left corner: 1 kicks to 2|The help leaves the short corner: 1 dumps it off to 5",
-    links: ["Horns Set & Counters","Pick & Roll Reads vs Coverage","Screening Fundamentals"],
-    players: HORNS(),
-    phases: [
-      { title: "First screen", note: "5 sets a ball screen · 1 dribbles right off it · the defence ices it, so 5 rolls through to the right short corner",
-        actions: [
-          {type:"screen", p:"5", to:[29,29], at:0, dur:0.8},
-          {type:"dribble", p:"1", to:[[32,28],[35,26]], at:0.9, dur:1.0},
-          {type:"cut", p:"5", to:[[32,15],[41,9]], at:1.2, dur:1.4} ] },
-      { title: "Twist re-screen", note: "4 sprints over and re-screens the other way · 1 rejects back to the left and attacks downhill · 4 rolls · READ 1: roller · READ 2: kick to 2 in the corner · READ 3: dump-off to 5",
-        actions: [
-          {type:"screen", p:"4", to:[31,28], at:0, dur:1.0},
-          {type:"dribble", p:"1", to:[[29,30],[22,26],[17,19]], at:1.1, dur:1.4},
-          {type:"cut", p:"4", to:[[30,19],[27,9]], at:1.4, dur:1.3},
-          {type:"read", from:"1", to:"4", label:"Option 1: roller"},
-          {type:"read", from:"1", to:"2"},
-          {type:"read", from:"1", to:"5"} ] },
-      { title: "Finish", note: "4 is covered and 2's defender stays home: 1 keeps going and finishes, or pulls up at the elbow",
-        actions: [
-          {type:"dribble", p:"1", to:[[19,10]], at:0, dur:0.9},
-          {type:"shot", p:"1", at:1.0} ] }
-    ]
-  });
-
-  H.push({
-    n: "Horns – Spain", sec: "horns", type: "offense", call: "HORNS SPAIN",
-    when: "Rep / Elite. Use it against drop coverage. A back screen on the roller's defender frees the roll, and the back-screener pops for three.",
-    s: SETUP + " 4 needs to be a shooter.",
-    k: "Timing is everything: 4 screens the roller's defender just as 5 starts the roll|4 back-screens with a wide base and their back to the rim, then pops straight to the top|5 rolls hard into the space 4 creates, with hands up for the lob|1 must get two feet into the paint to collapse the defence|Corners stay deep. Their defenders are the ones who have to help",
-    counters: "They switch the Spain screen: 4 slips to the rim|Both defenders stay with 5: 4 is open at the top for three|The corner helps: kick to the corner",
-    links: ["Horns Set & Counters","Pick & Roll Reads vs Coverage","Screening Fundamentals"],
-    players: HORNS(),
-    phases: [
-      { title: "Ball screen", note: "5 sets a ball screen · 1 comes off it to the right · 5 rolls into the lane · 4 drops into the lane behind 5",
-        actions: [
-          {type:"screen", p:"5", to:[29,29], at:0, dur:0.8},
-          {type:"dribble", p:"1", to:[[32,28],[36,22]], at:0.9, dur:1.4},
-          {type:"cut", p:"5", to:[[29,19]], at:1.2, dur:0.8},
-          {type:"cut", p:"4", to:[[22,16]], at:0.8, dur:1.2} ] },
-      { title: "Spain back screen", note: "4 back-screens 5's defender · 5 rolls to the rim · 4 pops to the top · READ 1: lob or bounce to 5 · READ 2: 4 for three",
-        actions: [
-          {type:"screen", p:"4", to:[26,15], at:0, dur:0.6},
-          {type:"cut", p:"5", to:[[27,8]], at:0.6, dur:0.9},
-          {type:"cut", p:"4", to:[[23,23],[24,31]], at:1.0, dur:1.2},
-          {type:"read", from:"1", to:"5", label:"Option 1: roll"},
-          {type:"read", from:"1", to:"4", label:"Option 2: pop"} ] },
-      { title: "Pop", note: "The defence collapses on 5: 1 passes to 4 at the top · 4 shoots",
+          {type:"cut", p:"5", to:[[30,20],[27,9]], at:0, dur:1.3},
+          {type:"cut", p:"4", to:[[19,33],[24,37]], at:0.2, dur:1.2},
+          {type:"read", from:"1", to:"5", label:"Roller"},
+          {type:"read", from:"1", to:"4", label:"Shake"} ] },
+      { title: "Throwback", note: "The tag man drops on the roll · 1 throws it back to 4 on the shake · 4 shoots the three",
         actions: [
           {type:"pass", from:"1", to:"4", at:0},
           {type:"shot", p:"4", at:0.8} ] }
+    ]
+  });
+
+  // 2. Twist
+  H.push({
+    n: "Horns – Twist", sec: "horns", type: "offense", call: "HORNS TWIST",
+    when: "Roll and replace, the 'yo-yo'. 1 uses the first screen and the screener rolls. The second big comes across to screen the other way and rolls, while the first big comes back up to replace. The false action creates a double gap and confuses the tags.",
+    s: SETUP,
+    k: "1 goes off the first screen for real, then comes back|4 does NOT shake. He comes across and sets the second ball screen|5 rolls, then comes back up to replace at the top as 4 rolls|Base Horns gives a single gap. Twist gives a double gap|The tags can't stand and watch: they have to sort out who helps and where",
+    counters: "Two on the ball and the tags are confused: hit 5 on the replace for the catch-and-shoot three|The roll is left alone: hit 4|Roll and replace are both covered: skip it to the backside corner, who attacks the poor closeout|5 can't shoot: throw back to 5 anyway. His closeout is late, so 5 drives",
+    links: ["Horns Set & Counters","Pick & Roll Reads vs Coverage","Screening Fundamentals"],
+    players: HORNS(),
+    phases: [
+      { title: "First screen", note: "5 sets a ball screen · 1 goes right off it · 5 rolls to the rim",
+        actions: [
+          {type:"screen", p:"5", to:[28.5,33], at:0, dur:0.8},
+          {type:"dribble", p:"1", to:[[31,32],[35,29]], at:0.9, dur:1.0},
+          {type:"cut", p:"5", to:[[30,20],[28,11]], at:1.1, dur:1.2} ] },
+      { title: "Twist: roll and replace", note: "4 comes across and sets a second ball screen · 1 comes back to the left · 4 rolls · 5 comes back up from his roll to replace at the top · READ: replace three, or the roll",
+        actions: [
+          {type:"screen", p:"4", to:[32,31], at:0, dur:1.0},
+          {type:"dribble", p:"1", to:[[30,32.5],[22,30],[17,23]], at:1.1, dur:1.4},
+          {type:"cut", p:"4", to:[[27,20],[23,9]], at:1.5, dur:1.2},
+          {type:"cut", p:"5", to:[[30,20],[31,33]], at:1.2, dur:1.4},
+          {type:"read", from:"1", to:"5", label:"Replace: three"},
+          {type:"read", from:"1", to:"4", label:"Roll"} ] },
+      { title: "Skip", note: "Roll and replace both covered: 1 skips it to 3 in the backside corner · 3 attacks the poor closeout",
+        actions: [
+          {type:"pass", from:"1", to:"3", at:0},
+          {type:"dribble", p:"3", to:[[41,9],[33,7]], at:0.9, dur:1.0},
+          {type:"shot", p:"3", at:2.0} ] }
+    ]
+  });
+
+  // 2a. Twist + 45 cut
+  H.push({
+    n: "Horns Twist – 45 Cut", sec: "horns", type: "offense", call: "TWIST 45",
+    when: "Twist option. As 1 comes off the second screen, the corner defender on the weak side is watching the ball. That corner player lifts, then cuts hard to the rim on a 45° angle for a layup or lob.",
+    s: SETUP,
+    k: "Lift a step toward the wing first, so the cut has an angle|Cut as 1 comes off the second screen, while the defender's eyes are on the ball|Cut hard on a 45° line straight to the rim|1 throws the lob or the bounce pass ahead of the cutter",
+    counters: "The defender stays attached: run the Twist reads (replace three, roll)|The rim is crowded: 3 keeps cutting through and fills the corner",
+    links: ["Horns Set & Counters","Backdoor Cuts","Cutting Series: 6 Cuts"],
+    players: HORNS(),
+    phases: [
+      { title: "First screen", note: "5 sets a ball screen · 1 goes right · 5 rolls · 3 lifts a step from the right corner",
+        actions: [
+          {type:"screen", p:"5", to:[28.5,33], at:0, dur:0.8},
+          {type:"dribble", p:"1", to:[[31,32],[35,29]], at:0.9, dur:1.0},
+          {type:"cut", p:"5", to:[[30,20],[30,13]], at:1.1, dur:1.1},
+          {type:"cut", p:"3", to:[[46,13]], at:1.2, dur:0.9} ] },
+      { title: "Twist", note: "4 re-screens · 1 comes back to the left · 4 rolls · 5 replaces at the top",
+        actions: [
+          {type:"screen", p:"4", to:[32,31], at:0, dur:1.0},
+          {type:"dribble", p:"1", to:[[30,32.5],[22,30],[18,25]], at:1.1, dur:1.3},
+          {type:"cut", p:"4", to:[[25,20],[20,12]], at:1.4, dur:1.1},
+          {type:"cut", p:"5", to:[[31,24],[31,33]], at:1.1, dur:1.3} ] },
+      { title: "45 cut", note: "3's defender watches the ball · 3 cuts hard on a 45 to the rim · 1 hits him for the layup or lob",
+        actions: [
+          {type:"cut", p:"3", to:[[38,12],[28,7]], at:0, dur:1.0},
+          {type:"pass", from:"1", to:"3", at:0.8},
+          {type:"shot", p:"3", at:1.5} ] }
+    ]
+  });
+
+  // 2c. Twist into side ball screen
+  H.push({
+    n: "Horns Twist – Side Ball Screen", sec: "horns", type: "offense", call: "TWIST SIDE",
+    when: "Twist option for a big who isn't a shooter. 1 throws it back to 5 on the replace. 5 swings it to the wing and follows his pass into a ball screen on the cleared side, then flow.",
+    s: SETUP,
+    k: "Throw back to 5 at the top even if he won't shoot|5 can drive a late closeout straight away|3 lifts from the corner to the wing for the swing|5 follows the pass and screens straight away, before the defence resets|The side is clear, so 3 attacks the middle and 5 rolls",
+    counters: "5's closeout is late: 5 drives|They switch the side screen: 5 seals and rolls on the smaller defender|The help comes from the top: 3 kicks to 1",
+    links: ["Horns Set & Counters","Pick & Roll Basics","Pick & Roll Reads vs Coverage"],
+    players: HORNS(),
+    phases: [
+      { title: "First screen", note: "5 sets a ball screen · 1 goes right off it · 5 rolls",
+        actions: [
+          {type:"screen", p:"5", to:[28.5,33], at:0, dur:0.8},
+          {type:"dribble", p:"1", to:[[31,32],[35,29]], at:0.9, dur:1.0},
+          {type:"cut", p:"5", to:[[30,20],[29,13]], at:1.1, dur:1.1} ] },
+      { title: "Twist", note: "4 re-screens · 1 comes back to the left · 4 rolls · 5 replaces at the top",
+        actions: [
+          {type:"screen", p:"4", to:[32,31], at:0, dur:1.0},
+          {type:"dribble", p:"1", to:[[30,32.5],[22,30],[18,26]], at:1.1, dur:1.3},
+          {type:"cut", p:"4", to:[[24,19],[21,10]], at:1.4, dur:1.1},
+          {type:"cut", p:"5", to:[[32,22],[31,33]], at:1.1, dur:1.3} ] },
+      { title: "Throw back and swing", note: "1 throws back to 5 · 3 lifts from the right corner to the wing · 5 swings it to 3 (5 drives if his man is late)",
+        actions: [
+          {type:"pass", from:"1", to:"5", at:0},
+          {type:"cut", p:"3", to:[[46,14],[43,24]], at:0.2, dur:1.1},
+          {type:"pass", from:"5", to:"3", at:1.4} ] },
+      { title: "Side ball screen", note: "5 follows his pass into a ball screen on the cleared side · 3 attacks the middle · 5 rolls · READ: roller, or kick back",
+        actions: [
+          {type:"screen", p:"5", to:[39.5,25.5], at:0, dur:0.9},
+          {type:"dribble", p:"3", to:[[37,23],[31,17]], at:1.0, dur:1.2},
+          {type:"cut", p:"5", to:[[37,15],[31,8]], at:1.3, dur:1.1},
+          {type:"read", from:"3", to:"5", label:"Roller"},
+          {type:"read", from:"3", to:"1"} ] }
+    ]
+  });
+
+  // 3. X-Horns
+  H.push({
+    n: "X-Horns", sec: "horns", type: "offense", call: "X-HORNS",
+    when: "Same plays, different entry. 4 and 5 start low and cross on the way up into the screening spots. Their defenders are late to their coverage, often enough to put two on the ball.",
+    s: "1 on top with the ball. 4 and 5 low, either side of the lane. 2 and 3 deep in the corners.",
+    k: "Bigs cross close together, so their defenders have to fight through traffic|Arrive at the arc and screen straight away. Don't stop and wait|Then run Roll & Shake or Twist exactly the same|1 attacks before the screener's defender recovers",
+    counters: "The defenders switch on the cross: the smaller one is now guarding the roller|The screener's defender is late: 1 turns the corner and attacks the rim",
+    links: ["Horns Set & Counters","Pick & Roll Basics","Screening Fundamentals"],
+    players: { "1": {at:[25,41], ball:true, role:"PG"}, "4": {at:[19,10]}, "5": {at:[31,10]}, "2": {at:LC}, "3": {at:RC} },
+    phases: [
+      { title: "Cross", note: "4 and 5 cross on the way up: 4 to the right screening spot, 5 to the left · 1 dribbles to the top",
+        actions: [
+          {type:"cut", p:"4", to:[[24,19],[34,27]], at:0, dur:1.5},
+          {type:"cut", p:"5", to:[[26,17],[16,27]], at:0, dur:1.5},
+          {type:"dribble", p:"1", to:[[25,35]], at:0.4, dur:1.2} ] },
+      { title: "Ball screen", note: "4 screens straight away · 1 attacks right before the defence recovers · 4 rolls · 5 shakes to the top",
+        actions: [
+          {type:"screen", p:"4", to:[28.5,33], at:0, dur:0.7},
+          {type:"dribble", p:"1", to:[[31,32],[37,25]], at:0.8, dur:1.3},
+          {type:"cut", p:"4", to:[[30,20],[27,9]], at:1.1, dur:1.2},
+          {type:"cut", p:"5", to:[[19,33],[24,37]], at:1.1, dur:1.2},
+          {type:"read", from:"1", to:"4", label:"Roller"},
+          {type:"read", from:"1", to:"5", label:"Shake"} ] }
+    ]
+  });
+
+  // 4. Horns Flare
+  H.push({
+    n: "Horns – Flare", sec: "horns", type: "offense", call: "HORNS FLARE",
+    when: "A guard replaces one big in the screening spots. The guard sets the first ball screen, 5 flares him away, then 5 goes straight into a ball screen for 1. Different spacing, and the flare takes one tag man out of the play.",
+    s: "Horns with a guard: 1 (ball) on top. 2 (guard) at the left elbow extended. 5 at the right elbow extended. 3 in the left corner, 4 in the right corner.",
+    k: "2 sets a real first screen, then gets the flare|5 sets the flare screen, then goes straight into the ball screen. No pause|2 fades wide to the wing: he takes a defender away from the help|3 shakes up from the left corner behind the play for the throwback|5 can roll or pop",
+    counters: "The tag man helps on the roll: throw it to 3 on the backside shake|Two on the ball and 5 pops instead of rolling: one defender is left guarding two, 5 catches and goes downhill|The flare cutter leaving empties the left side: 1 drives the double gap|2's defender cheats the flare: hit 2 for the three",
+    links: ["Horns Set & Counters","Screening Fundamentals","Pick & Roll Reads vs Coverage"],
+    players: { "1": {at:TOP, ball:true, role:"PG"}, "2": {at:L}, "5": {at:R}, "3": {at:LC}, "4": {at:RC} },
+    phases: [
+      { title: "Guard screen", note: "2 sets the first ball screen · 1 comes off it to the left",
+        actions: [
+          {type:"screen", p:"2", to:[21.5,33], at:0, dur:0.8},
+          {type:"dribble", p:"1", to:[[19,32],[15,30]], at:0.9, dur:1.1} ] },
+      { title: "Flare", note: "5 sets a flare screen for 2 · 2 fades to the right wing",
+        actions: [
+          {type:"screen", p:"5", to:[25,30], at:0, dur:0.8},
+          {type:"cut", p:"2", to:[[29,34],[38,29],[43,22]], at:0.8, dur:1.4},
+          {type:"read", from:"1", to:"2", label:"Flare three"} ] },
+      { title: "Ball screen and roll", note: "5 goes straight into a ball screen for 1 · 1 comes back to the middle · 5 rolls (or pops) · 3 shakes up from the left corner · READ: roller, or the shake",
+        actions: [
+          {type:"screen", p:"5", to:[18,31.5], at:0, dur:0.8},
+          {type:"dribble", p:"1", to:[[19,34],[27,27]], at:0.9, dur:1.3},
+          {type:"cut", p:"5", to:[[22,20],[24,9]], at:1.1, dur:1.3},
+          {type:"cut", p:"3", to:[[4,14],[8,24]], at:1.0, dur:1.2},
+          {type:"read", from:"1", to:"5", label:"Roller"},
+          {type:"read", from:"1", to:"3", label:"Shake"} ] },
+      { title: "Throw to the shake", note: "The tag man helps on the roll · 1 throws to 3 on the backside shake · 3 shoots",
+        actions: [
+          {type:"pass", from:"1", to:"3", at:0},
+          {type:"shot", p:"3", at:0.8} ] }
+    ]
+  });
+
+  // 4a. Flare, flip to step-up
+  H.push({
+    n: "Horns Flare – Step-up Flip", sec: "horns", type: "offense", call: "FLARE FLIP",
+    when: "Flare option. The flare cutter clears through to the corner and the corner player lifts. 5 shows the ball screen, then flips the angle into a step-up screen on the other side, so 1 gets downhill to the rim with a shake behind him.",
+    s: "Horns with a guard: 1 (ball) on top. 2 (guard) at the left elbow extended. 5 at the right elbow extended. 3 in the left corner, 4 in the right corner.",
+    k: "2 clears all the way through to the right corner|4 lifts from the right corner to the wing as 2 arrives|5 sells the first angle, then flips quickly to the other side of 1's defender|1 rejects to the step-up side and gets two feet in the paint|The shake man is ready for the kick behind the play",
+    counters: "The help comes on the drive: kick it to the shake|1's defender jumps the flip: 1 goes back off the original angle|5's defender helps: 5 rolls to the open side",
+    links: ["Horns Set & Counters","Pick & Roll Reads vs Coverage","Screening Fundamentals"],
+    players: { "1": {at:TOP, ball:true, role:"PG"}, "2": {at:L}, "5": {at:R}, "3": {at:LC}, "4": {at:RC} },
+    phases: [
+      { title: "Guard screen and flare", note: "2 screens for 1, who comes left · 5 flares 2 · 2 clears through to the right corner · 4 lifts to the right wing",
+        actions: [
+          {type:"screen", p:"2", to:[21.5,33], at:0, dur:0.7},
+          {type:"dribble", p:"1", to:[[19,32],[16,30]], at:0.8, dur:1.0},
+          {type:"screen", p:"5", to:[25,30], at:0.9, dur:0.8},
+          {type:"cut", p:"2", to:[[29,33],[38,24],[46,6]], at:1.6, dur:1.6},
+          {type:"cut", p:"4", to:[[46,14],[43,23]], at:2.0, dur:1.1} ] },
+      { title: "Flip to step-up", note: "5 shows the ball screen on the middle side, then flips to a step-up screen on the sideline side · 1 rejects to the step-up and gets downhill",
+        actions: [
+          {type:"screen", p:"5", to:[19.5,31], at:0, dur:0.7},
+          {type:"screen", p:"5", to:[13.5,30], at:1.0, dur:0.7},
+          {type:"dribble", p:"1", to:[[14,26],[17,16],[21,9]], at:1.8, dur:1.4},
+          {type:"cut", p:"5", to:[[17,24],[19,17]], at:2.1, dur:1.0} ] },
+      { title: "Finish or kick", note: "1 finishes at the rim · the help comes: kick to the shake behind the play, or to 3 in the left corner",
+        actions: [
+          {type:"shot", p:"1", at:0.2},
+          {type:"read", from:"1", to:"4", label:"Shake"},
+          {type:"read", from:"1", to:"3"} ] }
+    ]
+  });
+
+  // 5a. Elbow entry: wide pindown
+  H.push({
+    n: "Horns Elbow – Wide Pindown", sec: "horns", type: "offense", call: "HORNS ELBOW",
+    when: "Princeton-style pinch post entry. 1 passes to a big at the elbow instead of using a ball screen, then cuts through. On the other side, the other big sets a wide pindown for the corner shooter, who curls or flares for the shot.",
+    s: SETUP,
+    k: "5 catches at the elbow and faces up|1 cuts through on the ball side to clear the top|4 sets the pindown wide, near the sideline: sit on the defender's high hip|2 reads the defender: trails, so curl. Cheats under, so flare|5 passes on time, to the shooting pocket",
+    counters: "2's defender trails: 2 curls to the middle for the catch and drive|2's defender goes under: 2 flares for the three|They switch: 4 seals the smaller defender and posts up",
+    links: ["Horns Set & Counters","Screening Fundamentals","Elbow Screen Reads 2v2"],
+    players: HORNS(),
+    phases: [
+      { title: "Elbow entry", note: "1 passes to 5 at the right elbow · 1 cuts through on the ball side to the right",
+        actions: [
+          {type:"pass", from:"1", to:"5", at:0},
+          {type:"cut", p:"1", to:[[30,27],[41,15]], at:0.6, dur:1.3} ] },
+      { title: "Wide pindown", note: "4 sets a wide pindown for 2 · 2 comes up off it, curl or flare · 3 holds the right corner",
+        actions: [
+          {type:"screen", p:"4", to:[7,13], at:0, dur:1.0},
+          {type:"cut", p:"2", to:[[3,12],[8,25]], at:1.0, dur:1.1},
+          {type:"read", from:"5", to:"2", label:"Curl or flare"} ] },
+      { title: "Shot", note: "5 passes to 2 · 2 shoots",
+        actions: [
+          {type:"pass", from:"5", to:"2", at:0},
+          {type:"shot", p:"2", at:0.8} ] }
+    ]
+  });
+
+  // 5b. Elbow entry: Zoom
+  H.push({
+    n: "Horns Elbow – Zoom", sec: "horns", type: "offense", call: "HORNS ZOOM",
+    when: "Elbow entry into a down screen and handoff. 1 passes to 5 at the elbow and cuts away. The corner player on 5's side comes off a down screen straight into a dribble handoff from 5, then 5 rolls.",
+    s: SETUP,
+    k: "1 passes to 5 and cuts away to clear the side|3 walks his defender down, then sprints up off the down screen|5 dribbles at 3 and hands it off with his body as the screen|3 turns the corner tight to 5's hip, or shoots if his man goes under|5 rolls straight after the handoff",
+    counters: "3's defender goes under the handoff: 3 shoots behind 5|They switch the handoff: 5 keeps it and drives, or rolls on the smaller defender|3's defender jumps the handoff: 3 goes backdoor",
+    links: ["Horns Set & Counters","Dribble Hand-off Series","Screening Fundamentals"],
+    players: HORNS(),
+    phases: [
+      { title: "Elbow entry", note: "1 passes to 5 at the right elbow · 1 cuts away to the left wing",
+        actions: [
+          {type:"pass", from:"1", to:"5", at:0},
+          {type:"cut", p:"1", to:[[18,33],[8,25]], at:0.6, dur:1.3} ] },
+      { title: "Down screen", note: "4 comes across and down screens for 3 · 3 sprints up toward the wing · 5 dribbles at him",
+        actions: [
+          {type:"screen", p:"4", to:[41,12], at:0, dur:1.4},
+          {type:"cut", p:"3", to:[[46,13],[42,22]], at:1.4, dur:1.0},
+          {type:"dribble", p:"5", to:[[38,25]], at:1.3, dur:1.0} ] },
+      { title: "Handoff", note: "5 hands it off to 3 · 3 turns the corner or shoots · 5 rolls · READ: drive, shot, or the roller",
+        actions: [
+          {type:"pass", from:"5", to:"3", at:0},
+          {type:"dribble", p:"3", to:[[35,27],[30,18]], at:0.4, dur:1.2},
+          {type:"cut", p:"5", to:[[35,16],[30,8]], at:0.7, dur:1.1},
+          {type:"read", from:"3", to:"5", label:"Roller"} ] }
     ]
   });
 
@@ -245,5 +311,5 @@
       d:spec.phases.map(ph=>`${ph.title}: ${ph.note}`).join("|"),counters:spec.counters||"",k:spec.k||"",links:spec.links||[]});
   });
   window.PLAYBOOK_LINKS = window.PLAYBOOK_LINKS || {};
-  window.PLAYBOOK_LINKS.horns = ["Horns Set & Counters","Pick & Roll Basics","Pick & Roll Reads vs Coverage","Screening Fundamentals","Elbow Screen Reads 2v2","High-Low Entry 2v2"];
+  window.PLAYBOOK_LINKS.horns = ["Horns Set & Counters","Pick & Roll Basics","Pick & Roll Reads vs Coverage","Screening Fundamentals","Elbow Screen Reads 2v2","Dribble Hand-off Series"];
 })();
