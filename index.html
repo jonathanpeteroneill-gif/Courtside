@@ -279,6 +279,14 @@ html.modal-open,html.modal-open body{overflow:hidden}
 .call{display:inline-block;font-weight:800;font-size:11px;letter-spacing:.08em;padding:2px 8px;border-radius:5px;background:var(--black);color:var(--white)}
 .play-when{font-size:14px;color:var(--muted);margin:0}
 .related{display:flex;flex-wrap:wrap;gap:6px}
+.jr-list{display:grid;gap:6px}
+.jr-row{all:unset;cursor:pointer;display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;padding:4px;border-radius:8px;border:1px solid var(--line);background:var(--surface)}
+.jr-row img{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:var(--black)}
+.jr-row b{display:block;font-weight:600;font-size:14px;line-height:1.25}.jr-row em{font-style:normal;font-size:12px;color:var(--muted,#888)}
+.jr-row:hover,.jr-row:focus-visible{border-color:var(--accent)}
+.jr-cover{position:relative;border-radius:6px;overflow:hidden;background:var(--black)}.jr-cover img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.jr-cover span{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.75);color:#fff;font-size:12px;padding:2px 6px;border-radius:4px}
+.jr-sec{grid-column:1/-1;margin:14px 0 0;font-size:15px}.jr-sec em{font-style:normal;font-weight:400;opacity:.6}
 .phase{margin:14px 0 2px -46px;padding:4px 10px;width:max-content;border-radius:6px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:var(--sunk);color:var(--muted)}
 .phase:first-child{margin-top:0}
 .phase.ph-skill{background:var(--court-soft);color:var(--court)}
@@ -487,6 +495,7 @@ html.modal-open,html.modal-open body{overflow:hidden}
 <script src="playbook.js"></script>
 <script src="playspec.js"></script>
 <script src="horns.js"></script>
+<script src="jrnba.js"></script>
 <script src="diagrams.js"></script>
 <script src="videos.js"></script>
 <script src="moves.js"></script>
@@ -839,7 +848,7 @@ $("#names").addEventListener("input",()=>{store.set("names",$("#names").value);r
 let fCat="";
 function renderChips(){
   const counts={};D.forEach(d=>counts[d.c]=(counts[d.c]||0)+1);
-  $("#catChips").innerHTML=`<button type="button" data-c="" aria-pressed="${fCat===""}">All<em>${D.length}</em></button>`+Object.entries(C).map(([k,v])=>`<button type="button" data-c="${k}" aria-pressed="${fCat===k}">${v.label}<em>${counts[k]||0}</em></button>`).join("")+`<button type="button" data-c="bd" aria-pressed="${fCat==="bd"}">Skill breakdowns<em>${BD.length}</em></button>`;
+  $("#catChips").innerHTML=`<button type="button" data-c="" aria-pressed="${fCat===""}">All<em>${D.length}</em></button>`+Object.entries(C).map(([k,v])=>`<button type="button" data-c="${k}" aria-pressed="${fCat===k}">${v.label}<em>${counts[k]||0}</em></button>`).join("")+`<button type="button" data-c="bd" aria-pressed="${fCat==="bd"}">Skill breakdowns<em>${BD.length}</em></button>`+(JR?`<button type="button" data-c="jr" aria-pressed="${fCat==="jr"}">Jr. NBA videos<em>${JR.count}</em></button>`:"");
 }
 $("#catChips").onclick=e=>{const b=e.target.closest("button");if(!b)return;fCat=b.dataset.c;renderChips();renderLib()};
 ["q","fLvl","fKids","fHoop","fType"].forEach(id=>$("#"+id).addEventListener("input",renderLib));
@@ -871,12 +880,43 @@ function openBD(i){const b=BD[i];const dr=bdDrills(b);
   <section><div class="eyebrow">Coaching cues</div><ul>${b.cues.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>
   <section><div class="eyebrow">Common mistakes</div><ul>${b.mistakes.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>
   ${dr.length?`<section><div class="eyebrow">Drills to train it</div><div class="related">${dr.map(d=>`<button class="btn sm" data-open="${d.id}">${esc(d.n)}</button>`).join("")}</div></section>`:""}
-  <section><div class="eyebrow">Video</div>${videoHTML({n:b.n,yt:b.yt})}</section>`;
+  <section><div class="eyebrow">Video</div>${videoHTML({n:b.n,yt:b.yt||(jrFor(b.n)[0]||{}).id})}</section>
+  ${jrFor(b.n).length?`<section><div class="eyebrow">Jr. NBA videos</div><div class="jr-list">${jrFor(b.n).map(jrRow).join("")}</div></section>`:""}`;
   const dg=$("#dlg");$("#dlgPanel").style.transform="";$("#dlgPanel").style.transition="";if(!dg.open)dg.showModal();$("#dlgBody").scrollTop=0;
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-bd]");if(b)openBD(+b.dataset.bd)});
+/* Jr. NBA video library (jrnba.js) */
+const JR=window.JRNBA||null;
+const jrFor=n=>JR&&JR.bd&&JR.bd[n]?JR.bd[n].map(x=>JR.V[x]).filter(Boolean):[];
+const jrThumb=id=>`https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
+function jrRow(v){return `<button type="button" class="jr-row" data-jrv="${v.n}"><img src="${jrThumb(v.id)}" alt="" loading="lazy"><span><b>${esc(v.t)}</b><em>${esc(v.dur)}</em></span></button>`}
+function jrListCard(l,i){const v0=JR.V[l.v[0]];return `<article class="card" data-jrl="${i}"><div class="jr-cover"><img src="${jrThumb(v0.id)}" alt="" loading="lazy"><span>${l.v.length} videos</span></div>
+  <div class="row" style="gap:6px"><span class="tag" style="width:max-content">${esc(l.sec)}</span></div><h3>${esc(l.t)}</h3></article>`}
+function renderJR(q){
+  if(q){const r=Object.values(JR.V).filter(v=>v.t.toLowerCase().includes(q));
+    $("#libCount").textContent=`${r.length} Jr. NBA videos match`;
+    $("#grid").innerHTML=r.length?`<div class="jr-list" style="grid-column:1/-1">${r.map(jrRow).join("")}</div>`:`<div class="empty">No Jr. NBA videos match.</div>`;return}
+  $("#libCount").textContent=`${JR.lists.length} Jr. NBA playlists · ${JR.count} videos · from youtube.com/@jrnba`;
+  $("#grid").innerHTML=JR.sections.map(sec=>{const ls=JR.lists.map((l,i)=>[l,i]).filter(([l])=>l.sec===sec);return ls.length?`<h3 class="jr-sec">${esc(sec)} <em>${ls.length}</em></h3>`+ls.map(([l,i])=>jrListCard(l,i)).join(""):""}).join("");
+}
+function jrShow(html){$("#dlgBody").innerHTML=html;const dg=$("#dlg");$("#dlgPanel").style.transform="";$("#dlgPanel").style.transition="";if(!dg.open)dg.showModal();$("#dlgBody").scrollTop=0}
+function openJRList(i){const l=JR.lists[i];
+  jrShow(`<div class="row"><span class="tag">${esc(l.sec)}</span><span class="meta">Jr. NBA · ${l.v.length} videos</span></div><h2>${esc(l.t)}</h2>
+  ${l.sec==="Practice plans"?`<div class="muted">Run these in order: warm-up, skills, game, then the team talk.</div>`:""}
+  <div class="jr-list">${l.v.map((n,k)=>jrRow(JR.V[n]).replace('<span><b>',`<span><b>${l.sec==="Practice plans"?(k+1)+". ":""}`)).join("")}</div>
+  ${l.id?`<a class="muted" style="font-size:13px" href="https://www.youtube.com/playlist?list=${l.id}" target="_blank" rel="noopener">Open playlist on YouTube ↗</a>`:""}`);jrBack=i}
+let jrBack=null;
+function openJRVideo(n){const v=JR.V[n];const inL=JR.lists.map((l,i)=>[l,i]).filter(([l])=>l.v.includes(n));
+  const bds=BD.map((b,i)=>[b,i]).filter(([b])=>(JR.bd[b.n]||[]).includes(n));const back=jrBack;
+  jrShow(`<div class="row"><span class="tag">Jr. NBA</span><span class="meta">${esc(v.dur)}</span></div><h2>${esc(v.t)}</h2>
+  ${videoHTML({n:v.t,yt:v.id})}
+  ${back!==null?`<button class="btn sm" style="width:max-content" data-jrl="${back}">← ${esc(JR.lists[back].t)}</button>`:""}
+  ${bds.length?`<section><div class="eyebrow">Skill breakdowns</div><div class="related">${bds.map(([b,i])=>`<button class="btn sm" data-bd="${i}">${esc(b.n)}</button>`).join("")}</div></section>`:""}
+  <section><div class="eyebrow">In these playlists</div><div class="related">${inL.map(([l,i])=>`<button class="btn sm" data-jrl="${i}">${esc(l.t)}</button>`).join("")}</div></section>`);jrBack=back}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-jrv]");if(a){openJRVideo(+a.dataset.jrv);return}const l=e.target.closest("[data-jrl]");if(l)openJRList(+l.dataset.jrl)});
 function renderLib(){
   if(fCat==="bd"){renderBD($("#q").value.trim().toLowerCase());return}
+  if(fCat==="jr"){renderJR($("#q").value.trim().toLowerCase());return}
   const q=$("#q").value.trim().toLowerCase(), lv=$("#fLvl").value, k=+$("#fKids").value, h=$("#fHoop").value;
   const ty=$("#fType").value;
   const r=D.filter(d=>(!ty||typeOK(d,ty))&&(!fCat||d.c===fCat)&&(!lv||d.l.includes(lv))&&(!k||d.p[0]<=k)&&(h===""||d.h===0)&&(!q||(d.n+" "+d.s+" "+d.d+" "+d.k+" "+d.e+" "+C[d.c].label).toLowerCase().includes(q)));
@@ -1262,7 +1302,7 @@ renderTeams(); route();
 })();
 </script>
 <script>
-const APP_VERSION="v78";
+const APP_VERSION="v79";
 if("serviceWorker" in navigator){
   let reloaded=false,pending=false;
   // never reload in the middle of a running session: wait until the timer screen is closed
