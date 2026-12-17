@@ -122,6 +122,7 @@
           const pts=a.to;const s0=off(cur[a.p],pts[0],1.4);
           els.push(T([a.type==="dribble"?"d":"m",flatPts([s0,...pts])]));cur[a.p]=pts[pts.length-1].slice();
         }else if(a.type==="screen"){
+          if(Array.isArray(a.to[0]))a.to=a.to[a.to.length-1];
           const s0=off(cur[a.p],a.to,1.4);els.push(T(["s",[...s0,...a.to]]));cur[a.p]=a.to.slice();
         }else if(a.type==="pass"||a.type==="read"){
           const from=cur[a.from],to=cur[a.to]; const s0=off(from,to,1.6),e0=off(to,from,1.6);
