@@ -103,11 +103,14 @@
   const off = (a,b,k)=>{const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1;return [+(a[0]+dx/L*k).toFixed(1),+(a[1]+dy/L*k).toFixed(1)]};
   const flatPts = pts => pts.reduce((o,p)=>o.concat(p),[]);
   function toFrames(spec){
-    const pos={}, frames=[]; let ball=null;
-    for(const [k,v] of Object.entries(spec.players)){pos[k]=v.at.slice();if(v.ball)ball=k}
+    // players: "1".."5" offence, keys starting with X are defenders, "C" is the coach. Several players can have a ball.
+    const pos={}, frames=[], balls=new Set();
+    for(const [k,v] of Object.entries(spec.players)){pos[k]=v.at.slice();if(v.ball)balls.add(k)}
+    const mark=(k,p)=>k==="C"?["c",p[0],p[1]]:/^X/.test(k)?["x",p[0],p[1],k.slice(1)]:["o",p[0],p[1],k];
     spec.phases.forEach((ph,pi)=>{
       const els=[];
-      for(const [k,p] of Object.entries(pos)){els.push(["o",p[0],p[1],k]);if(k===ball)els.push(["b",p[0]+1.6,p[1]+1.6])}
+      (spec.cones||[]).forEach(c=>els.push(["k",c[0],c[1]]));
+      for(const [k,p] of Object.entries(pos)){els.push(mark(k,p));if(balls.has(k))els.push(["b",p[0]+1.6,p[1]+1.6])}
       // where each player ends this phase
       const end={};for(const k in pos)end[k]=pos[k];
       ph.actions.forEach(a=>{if(a.p&&a.to&&["cut","run","dribble","screen"].includes(a.type))end[a.p]=Array.isArray(a.to[0])?a.to[a.to.length-1]:a.to});
@@ -123,9 +126,9 @@
         }else if(a.type==="pass"||a.type==="read"){
           const from=cur[a.from],to=cur[a.to]; const s0=off(from,to,1.6),e0=off(to,from,1.6);
           els.push(a.type==="pass"?T(["p",[...s0,...e0]]):["op",[...s0,...e0]]);
-          if(a.type==="pass")ball=a.to;
+          if(a.type==="pass"){balls.delete(a.from);balls.add(a.to)}
           if(a.label){const mx=(s0[0]+e0[0])/2,my=(s0[1]+e0[1])/2;els.push(["t",mx,my-2.2,a.label])}
-        }else if(a.type==="shot"){els.push(T(["sh",[cur[a.p][0],cur[a.p][1]-0.8]]))}
+        }else if(a.type==="shot"){const c=cur[a.p];els.push(T(["sh",spec.full?[c[0]+(c[0]>47?0.8:-0.8),c[1]]:[c[0],c[1]-0.8]]))}
         else if(a.type==="label"){els.push(["t",a.at[0],a.at[1],a.text])}
         else if(a.type==="seal"){const p=end[a.p];els.push(["t",p[0]-5,p[1],"SEAL"])}
       });

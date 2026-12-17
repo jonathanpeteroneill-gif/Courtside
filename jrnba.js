@@ -903,7 +903,7 @@ J.tplFor=v=>{
   const r=RULES.find(([re])=>re.test(t));return v.tpl=r?r[1]:"spread";
 };
 // what to draw: {n,c,tpl} for drawDiagram, or null for a talk
-J.diagramFor=v=>{const d=J.drillFor(v);if(d)return d;const tpl=J.tplFor(v);return tpl?{n:"Jr. NBA: "+v.t,c:"handle",tpl}:null};
+J.diagramFor=v=>{if((window.PLAYS||{})["Jr. NBA: "+v.t])return {n:"Jr. NBA: "+v.t,c:"handle"};const d=J.drillFor(v);if(d)return d;const tpl=J.tplFor(v);return tpl?{n:"Jr. NBA: "+v.t,c:"handle",tpl}:null};
 })();
 
 // Written steps (short rewording of the video descriptions; only these 24 warm-ups had steps). Others: watch the video.

@@ -498,6 +498,7 @@ html.modal-open,html.modal-open body{overflow:hidden}
 <script src="playspec.js"></script>
 <script src="horns.js"></script>
 <script src="jrnba.js"></script>
+<script src="jrnba_steps.js"></script>
 <script src="diagrams.js"></script>
 <script src="videos.js"></script>
 <script src="moves.js"></script>
@@ -915,9 +916,9 @@ function openJRVideo(n){const v=JR.V[n];const inL=JR.lists.map((l,i)=>[l,i]).fil
   const bds=BD.map((b,i)=>[b,i]).filter(([b])=>(JR.bd[b.n]||[]).includes(n));const back=jrBack;
   const dd=JR.diagramFor(v),own=JR.drillFor(v),ds=((JR.desc||{})[v.id]||"").split("|").map(x=>x.trim()).filter(Boolean);
   jrShow(`<div class="row"><span class="tag">Jr. NBA</span><span class="meta">${esc(JR.secOf(v))} · ${esc(jrDur(v))}</span></div><h2>${esc(v.t)}</h2>
-  ${dd?(own?drawCarousel(own):`<div class="dg-wrap">${drawDiagram(dd)}</div><div class="muted" style="font-size:13px">Court layout for this type of drill. Watch the video for the exact setup.</div>`):""}
+  ${dd&&dd.n.startsWith("Jr. NBA: ")&&PLAYS[dd.n]?`${drawCarousel(dd)}<div class="muted" style="font-size:13px">Drawn from the video. Spots are approximate.</div>`:dd?(own?drawCarousel(own):`<div class="dg-wrap">${drawDiagram(dd)}</div><div class="muted" style="font-size:13px">Court layout for this type of drill. Watch the video for the exact setup.</div>`):""}
   ${own?`<button class="btn sm" style="width:max-content" data-open="${own.id}">Open the Courtside drill: ${esc(own.n)}</button>`:""}
-  <section><div class="eyebrow">How to run it</div>${ds.length?`<ul>${ds.map(x=>{const m=x.match(/^(How|Setup|Cues|Equipment|Variation):\s*(.*)$/);return `<li>${m?`<b>${m[1]}:</b> ${esc(m[2])}`:esc(x)}</li>`}).join("")}</ul>`:`<div class="muted">No written instructions yet${own?". The Courtside drill above has full steps":". Watch the video for the setup"}.</div>`}</section>
+  <section><div class="eyebrow">How to run it</div>${ds.length?`<ul>${ds.map(x=>{const m=x.match(/^(How|Setup|Cues|Equipment|Variation|Mistakes|Progression):\s*(.*)$/);return `<li>${m?`<b>${m[1]}:</b> ${esc(m[2])}`:esc(x)}</li>`}).join("")}</ul>`:`<div class="muted">No written instructions yet${own?". The Courtside drill above has full steps":". Watch the video for the setup"}.</div>`}</section>
   <section><div class="eyebrow">Video</div>${videoHTML({n:v.t,yt:v.id})}</section>
   ${back!==null?`<button class="btn sm" style="width:max-content" data-jrl="${back}">← ${esc(JR.lists[back].t)}</button>`:""}
   ${bds.length?`<section><div class="eyebrow">Skill breakdowns</div><div class="related">${bds.map(([b,i])=>`<button class="btn sm" data-bd="${i}">${esc(b.n)}</button>`).join("")}</div></section>`:""}
@@ -1312,7 +1313,7 @@ renderTeams(); route();
 })();
 </script>
 <script>
-const APP_VERSION="v80";
+const APP_VERSION="v81";
 if("serviceWorker" in navigator){
   let reloaded=false,pending=false;
   // never reload in the middle of a running session: wait until the timer screen is closed
