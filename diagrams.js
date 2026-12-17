@@ -150,8 +150,10 @@ function svgRaw(els,full,label,vb){
 window.drillFrames=function(d){
   const fr=(window.PLAYS||{})[d.n];
   if(fr&&fr.length) return fr.map((f,i)=>({svg:svg(f.e,f.full,`${d.n} step ${i+1}`),cap:f.c,els:flat(f.e),full:f.full}));
-  const t=T[BY_NAME[d.n]||BY_CAT[d.c]]||T.spread;
-  return [{svg:svg(t.e,!!t.full,d.n),cap:""}];
+  const own=BY_NAME[d.n], t=T[own||d.tpl||BY_CAT[d.c]]||T.spread;
+  // a borrowed layout (d.tpl) keeps the players and lines but drops the other drill's written labels
+  const els=!own&&d.tpl?t.e.filter(e=>e[0]!=="t"):t.e;
+  return [{svg:svg(els,!!t.full,d.n),cap:""}];
 };
 window.drawDiagram=function(d){return window.drillFrames(d)[0].svg};
 // Swipeable step viewer

@@ -281,11 +281,13 @@ html.modal-open,html.modal-open body{overflow:hidden}
 .related{display:flex;flex-wrap:wrap;gap:6px}
 .jr-list{display:grid;gap:6px}
 .jr-row{all:unset;cursor:pointer;display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;padding:4px;border-radius:8px;border:1px solid var(--line);background:var(--surface)}
-.jr-row img{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:var(--black)}
+.jr-pic{width:96px;border-radius:6px;overflow:hidden;background:var(--floor)}.jr-pic svg{display:block;width:100%;height:auto}
+.jr-talk{display:grid;place-items:center;aspect-ratio:50/47;font-size:12px;color:var(--muted,#888);background:var(--surface);border:1px dashed var(--line);border-radius:6px}.jr-talk span{font-size:22px;line-height:1}
+.offline-note{padding:12px 14px;border-radius:10px;background:var(--floor);font-size:14px}
 .jr-row b{display:block;font-weight:600;font-size:14px;line-height:1.25}.jr-row em{font-style:normal;font-size:12px;color:var(--muted,#888)}
 .jr-row:hover,.jr-row:focus-visible{border-color:var(--accent)}
-.jr-cover{position:relative;border-radius:6px;overflow:hidden;background:var(--black)}.jr-cover img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
-.jr-cover span{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.75);color:#fff;font-size:12px;padding:2px 6px;border-radius:4px}
+.jr-cover{position:relative}.jr-cover .jr-talk{aspect-ratio:auto;height:120px}
+.jr-cover>span{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.75);color:#fff;font-size:12px;padding:2px 6px;border-radius:4px}
 .jr-sec{grid-column:1/-1;margin:14px 0 0;font-size:15px}.jr-sec em{font-style:normal;font-weight:400;opacity:.6}
 .phase{margin:14px 0 2px -46px;padding:4px 10px;width:max-content;border-radius:6px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:var(--sunk);color:var(--muted)}
 .phase:first-child{margin-top:0}
@@ -888,14 +890,17 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-bd]");if(b
 /* Jr. NBA video library (jrnba.js) */
 const JR=window.JRNBA||null;
 const jrFor=n=>JR&&JR.bd&&JR.bd[n]?JR.bd[n].map(x=>JR.V[x]).filter(Boolean):[];
-const jrThumb=id=>`https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
-function jrRow(v){return `<button type="button" class="jr-row" data-jrv="${v.n}"><img src="${jrThumb(v.id)}" alt="" loading="lazy"><span><b>${esc(v.t)}</b><em>${esc(v.dur)}</em></span></button>`}
-function jrListCard(l,i){const v0=JR.V[l.v[0]];return `<article class="card" data-jrl="${i}"><div class="jr-cover"><img src="${jrThumb(v0.id)}" alt="" loading="lazy"><span>${l.v.length} videos</span></div>
+// drawings, not YouTube thumbnails: they work with no signal
+const jrPic=v=>{const d=JR.diagramFor(v);return d?drawDiagram(d):`<div class="jr-talk"><span>${/podcast|S\d E\d/i.test(v.t)||/Coaches Corner/.test(JR.secOf(v))?"🎙":"💬"}</span>Talk</div>`};
+const jrDur=v=>/:/.test(v.dur)?v.dur:v.dur+"s";
+const jrHas=v=>!!(JR.desc&&JR.desc[v.id]);
+function jrRow(v){return `<button type="button" class="jr-row" data-jrv="${v.n}"><div class="jr-pic">${jrPic(v)}</div><span><b>${esc(v.t)}</b><em>${esc(jrDur(v))}${jrHas(v)?" · ✓ written steps":""}</em></span></button>`}
+function jrListCard(l,i){const v0=l.v.map(n=>JR.V[n]).find(v=>JR.diagramFor(v))||JR.V[l.v[0]];return `<article class="card" data-jrl="${i}"><div class="jr-cover thumb">${jrPic(v0)}<span>${l.v.length} videos</span></div>
   <div class="row" style="gap:6px"><span class="tag" style="width:max-content">${esc(l.sec)}</span></div><h3>${esc(l.t)}</h3></article>`}
 function renderJR(q){
-  if(q){const r=Object.values(JR.V).filter(v=>v.t.toLowerCase().includes(q));
-    $("#libCount").textContent=`${r.length} Jr. NBA videos match`;
-    $("#grid").innerHTML=r.length?`<div class="jr-list" style="grid-column:1/-1">${r.map(jrRow).join("")}</div>`:`<div class="empty">No Jr. NBA videos match.</div>`;return}
+  if(q){const r=Object.values(JR.V).filter(v=>(v.t+" "+((JR.desc||{})[v.id]||"")).toLowerCase().includes(q));
+    $("#libCount").textContent=`${r.length} Jr. NBA videos match${r.length>80?" · showing 80":""}`;
+    $("#grid").innerHTML=r.length?`<div class="jr-list" style="grid-column:1/-1">${r.slice(0,80).map(jrRow).join("")}</div>`:`<div class="empty">No Jr. NBA videos match.</div>`;return}
   $("#libCount").textContent=`${JR.lists.length} Jr. NBA playlists · ${JR.count} videos · from youtube.com/@jrnba`;
   $("#grid").innerHTML=JR.sections.map(sec=>{const ls=JR.lists.map((l,i)=>[l,i]).filter(([l])=>l.sec===sec);return ls.length?`<h3 class="jr-sec">${esc(sec)} <em>${ls.length}</em></h3>`+ls.map(([l,i])=>jrListCard(l,i)).join(""):""}).join("");
 }
@@ -908,8 +913,12 @@ function openJRList(i){const l=JR.lists[i];
 let jrBack=null;
 function openJRVideo(n){const v=JR.V[n];const inL=JR.lists.map((l,i)=>[l,i]).filter(([l])=>l.v.includes(n));
   const bds=BD.map((b,i)=>[b,i]).filter(([b])=>(JR.bd[b.n]||[]).includes(n));const back=jrBack;
-  jrShow(`<div class="row"><span class="tag">Jr. NBA</span><span class="meta">${esc(v.dur)}</span></div><h2>${esc(v.t)}</h2>
-  ${videoHTML({n:v.t,yt:v.id})}
+  const dd=JR.diagramFor(v),own=JR.drillFor(v),ds=((JR.desc||{})[v.id]||"").split("|").map(x=>x.trim()).filter(Boolean);
+  jrShow(`<div class="row"><span class="tag">Jr. NBA</span><span class="meta">${esc(JR.secOf(v))} · ${esc(jrDur(v))}</span></div><h2>${esc(v.t)}</h2>
+  ${dd?(own?drawCarousel(own):`<div class="dg-wrap">${drawDiagram(dd)}</div><div class="muted" style="font-size:13px">Court layout for this type of drill. Watch the video for the exact setup.</div>`):""}
+  ${own?`<button class="btn sm" style="width:max-content" data-open="${own.id}">Open the Courtside drill: ${esc(own.n)}</button>`:""}
+  <section><div class="eyebrow">How to run it</div>${ds.length?`<ul>${ds.map(x=>{const m=x.match(/^(How|Setup|Cues|Equipment|Variation):\s*(.*)$/);return `<li>${m?`<b>${m[1]}:</b> ${esc(m[2])}`:esc(x)}</li>`}).join("")}</ul>`:`<div class="muted">No written instructions yet${own?". The Courtside drill above has full steps":". Watch the video for the setup"}.</div>`}</section>
+  <section><div class="eyebrow">Video</div>${videoHTML({n:v.t,yt:v.id})}</section>
   ${back!==null?`<button class="btn sm" style="width:max-content" data-jrl="${back}">← ${esc(JR.lists[back].t)}</button>`:""}
   ${bds.length?`<section><div class="eyebrow">Skill breakdowns</div><div class="related">${bds.map(([b,i])=>`<button class="btn sm" data-bd="${i}">${esc(b.n)}</button>`).join("")}</div></section>`:""}
   <section><div class="eyebrow">In these playlists</div><div class="related">${inL.map(([l,i])=>`<button class="btn sm" data-jrl="${i}">${esc(l.t)}</button>`).join("")}</div></section>`);jrBack=back}
@@ -925,6 +934,7 @@ function renderLib(){
   $("#grid").innerHTML=r.length?r.map(card).join(""):`<div class="empty">No drills match. Clear a filter or try another word.</div>`;
 }
 function videoHTML(d){
+  if(!navigator.onLine)return `<div class="offline-note">No signal, so the video can't play. The drawing and steps work offline. It'll load when you're back online.</div>`;
   const v=d.yt!==undefined?(d.yt||null):VIDEOS[d.n], yt=typeof v==="string"?v:v&&v.yt, ig=v&&v.ig;
   const ytFrame=id=>`<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1" title="${esc(d.n)} video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
   if(v&&v.primary==="yt"&&yt) return `${ytFrame(yt)}<div class="row" style="font-size:13px"><a class="muted" href="https://www.youtube.com/watch?v=${yt}" target="_blank" rel="noopener">Open on YouTube ↗</a>${ig?`<a class="muted" href="https://www.instagram.com/reel/${ig}/" target="_blank" rel="noopener">Instagram version ↗</a>`:""}</div>`;
@@ -1302,7 +1312,7 @@ renderTeams(); route();
 })();
 </script>
 <script>
-const APP_VERSION="v79";
+const APP_VERSION="v80";
 if("serviceWorker" in navigator){
   let reloaded=false,pending=false;
   // never reload in the middle of a running session: wait until the timer screen is closed

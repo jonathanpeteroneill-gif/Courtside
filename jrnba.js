@@ -863,3 +863,73 @@ window.JRNBA.bd={
   "Defensive Stance & Slide":[164,703,514,465],
   "Closeout":[161,518,515,530,704]
 };
+// Court drawing for each video. A video whose title matches a Courtside drill uses that drill's own diagram;
+// the rest get the layout of the drill type the title describes. Talks and podcasts have no court drawing.
+(function(){
+const J=window.JRNBA, norm=s=>s.toLowerCase().replace(/\(.*?\)/g,"").replace(/\b(the|drill|game|fundamentals of|a|an)\b/g,"").replace(/&/g,"and").replace(/[^a-z0-9]+/g,"");
+const RULES=[
+ [/forward run|sprint-shuffle/,"lines"],
+ [/free throw/,"ft"],[/form shoot|one-hand shoot|perfect shot|1-step form|military form/,"form"],[/shell/,"shell"],
+ [/close ?out/,"closeout"],[/box out|rebound|tag & pursue|toss & get|self-toss/,"rebound"],[/high.?low/,"highlow"],
+ [/outlet/,"outlet"],[/fast break|transition|outnumbered|3 on 1|3 on 2|2.on.1|full court 2 on 2|scoring duos/,"trans"],
+ [/post|drop.?step|up & under|dunker|block to block|on the block|baseline drive/,"post"],
+ [/screen|pick/,"screenAway"],[/curl|loop shooting|catch, turn/,"curl"],
+ [/chase layup|chase-down/,"chase"],[/euro|layup|finish|mikan|step-in|spin step|jump through/,"layup"],
+ [/star passing/,"star"],[/4 corner|4 corners|pass & follow|pass and follow/,"square"],[/weave|criss cross/,"weave3"],
+ [/drive & kick|drive and kick|kick pass|help the helper|stunt|filling the corner|post spacing/,"help"],
+ [/deny|backdoor|v-cut|get open|out cut|if fronted|give & go|open (and|&) decide/,"deny"],
+ [/keep away|monkey|pass under pressure|5 pass|pound pass/,"monkey"],[/pass/,"pairs"],
+ [/mirror|slide|stance|defens|tracing|jump to (the )?ball|ball up ball down|foot between|coach says/,"slides"],
+ [/shoot|shot|three|around the world|knockout|bank on|pop-a-shot|golf|make it|baseketball|tic-tac|7 spot|buzzer/,"spots"],
+ [/jab|attack|shot fake|pull-up|pull up/,"attack"],
+ [/zig ?zag|full court|relay|gauntlet|moving|walking|running|walk to jog|line battles|over the line|road ?runner|cross the river|endzone/,"zigFull"],
+ [/tag|sharks|freeze|chase|shield|steal|capture|pac-man|duck tails|lava|island|treasure|musical|jailbreak|battle|knock ?out|snake/,"box"],
+ [/dribbl|crossover|cross|between|behind|wrap|figure 8|handling|pound|spider|in & out|retreat|pull-back|fingertip|slap|tap|roll|smack|toss and catch|scissors|juggl|2-ball|two-ball|two ball|cone/,"spread"],
+ [/ladder|quick feet/,"ladder"],
+ [/hop|jump|skip|carioca|lunge|squat|plank|bridge|march|stretch|kick|knee|ankl|pogo|heel|leg|burpee|push.?up|crunch|yoga|sprint|run|shuffle|bear|hinge|crawl|warm|row|punch|agility|balance|power|explosion|footwork|athletic|plyo|accel|cradle|skater|stair/,"lines"],
+ [/pivot|jump stop|triple threat/,"spread"],
+ [/1 on 1|2 on 2|3 on 3|4 on|5 on|scrimmage|king|rock paper|surprise|scramble|champions|switch up|up and back|stunt drivers|alley|one up|perfect possession|minute to win|staying power|closing time|more to score|good shot/,"cut"],
+ [/circle|hot potato|name game|tunnel|hungry|pattern|red light|land, air|construction|mascot|detective|flying|hit the cone|basketball tennis|globetrotters|space|ping pong|up in the air|diamond|gates|pass the rock|frequent/,"spread"]
+];
+const TALK=/podcast|coaches corner|life skills|values|respect|guidelines|mentality/i;
+const drills=()=>window.DRILLS||[];
+let byName=null;
+J.drillFor=v=>{if(!byName){byName={};drills().forEach(d=>byName[norm(d.n)]=d)}return byName[norm(v.t)]||null};
+J.secOf=v=>{const l=J.lists.find(l=>l.v.includes(v.n)&&l.sec!=="Practice plans");return l?l.sec:""};
+J.tplFor=v=>{
+  if(v.tpl!==undefined)return v.tpl;
+  const sec=J.secOf(v), t=v.t.toLowerCase();
+  if(TALK.test(sec)||/^s\d e\d|episode|trailer|"how to"|workout with|work from home|panel|coach of the year|spelling|welcome|compliment|know your team|teamwork carry|at home 3|clip|on (ball handling|defense|offense|rebounding|shooting|conditioning|passing|man)|teaches|rick carlisle|steve clifford|brett brown|terry stotts|how to play|guidelines|benefits|rest and recovery|nutrition|leadership|setting goals|have fun|sportsmanship|confidence|positions|relationships|referee|officiating|mentoring|stay active|stay at home|3-shot challenge|three point contest/.test(t))return v.tpl=null;
+  const r=RULES.find(([re])=>re.test(t));return v.tpl=r?r[1]:"spread";
+};
+// what to draw: {n,c,tpl} for drawDiagram, or null for a talk
+J.diagramFor=v=>{const d=J.drillFor(v);if(d)return d;const tpl=J.tplFor(v);return tpl?{n:"Jr. NBA: "+v.t,c:"handle",tpl}:null};
+})();
+
+// Written steps (short rewording of the video descriptions; only these 24 warm-ups had steps). Others: watch the video.
+window.JRNBA.desc={
+"fV0UEY0v-zQ": "How: hold a forearm plank, elbows under shoulders, and raise one leg at a time, slowly. | Cues: flat back, tight core, look at your hands. | Ages 12-18",
+"hQMBGQ8F1vw": "How: march across the gym with straight legs, kicking each foot up toward the opposite outstretched hand. | Cues: stay tall, tight core, look ahead. | Ages 12-18",
+"j1RqebaRRoc": "How: travel sideways across the court, crossing one leg in front, then behind. | Cues: stay tall, tight core, look ahead. | Ages 12-18",
+"WCeq2RqUyEs": "How: jump forward a few feet, stick the landing, pause, then go again. | Cues: quiet landing, hips back, knees over ankles. | Ages 12-18",
+"pP0CLXJk4KQ": "How: bound sideways from one leg to the other, pausing on each landing. | Cues: quiet landing, hips back, knee over ankle. | Ages 12-18",
+"HNUIn5ckRK8": "How: balance on one leg, rise onto the toes, hold a second, lower slowly. Do both sides. | Cues: stay tall, tight core. | Ages 12-18",
+"1D9BKpL8Ap0": "How: skip the length of the court and back, driving opposite arm and leg. | Cues: stay tall, tight core, look ahead. | Ages 12-18",
+"FQEnPzE2lSg": "How: run a few metres, brake to a full stop in 3 or 5 steps, hold an athletic stance, repeat. | Cues: slow down under control, hips back, knees over ankles. | Ages 12-18",
+"HnCEo365xTQ": "How: jump and half-turn in the air, land, then jump back the other way. | Cues: hips back on landing, knees over ankles. | Ages 12-18",
+"tRBlyW2PvgE": "How: from a bridge on your back, take small steps out with the feet, then back in. | Cues: keep hips high, tight core. | Ages 12-18",
+"RhLTGRQS-6A": "How: lie on your back, knees bent, feet flat. Raise the hips and hold. | Cues: tight core. | Ages 12-18",
+"n5bfrsIS7xI": "How: feet hip-width, rise onto the balls of both feet, hold a second, lower slowly. | Cues: even pressure on both feet, stay tall. | Ages 12-18",
+"xBN1BD6EkR0": "How: dip to a quarter squat, jump, land back in the quarter squat, reset. Do some at 25% effort and some at 75%. | Cues: quiet landing, hips back, chest up. | Ages 12-18",
+"PyemocnNNDo": "Equipment: a ball each. | How: dribble forward on a 45-degree angle, cut to the opposite angle after a few metres, and zigzag across the court. | Cues: body in one straight line. | Ages 12-18",
+"tio1lxT6btM": "Equipment: a ball each. | How: dribble forward a few metres, pick up the ball, jump stop into triple threat. Repeat up and down the court. | Cues: knees in line with feet, hips back, chest up. | Ages 12-18",
+"IZOr_KlbdJ4": "Setup: one hand on a wall. | How: swing one leg side to side across the body, then change legs. | Cues: stay tall, tight core. | Ages 12-18",
+"r-hxwV2lAPw": "How: from a quarter squat, shuffle one way by pushing off the trailing foot. Go back the other way after a few shuffles. | Cues: toes forward, hips back. | Ages 12-18",
+"hlFsaJbC1Co": "How: side plank on one elbow with feet stacked, hips up and top arm pointing to the ceiling. Do both sides. | Cues: straight line from feet to head. | Ages 12-18",
+"xJtMbq9GTHg": "How: on one leg, hop forward over an imaginary line and back. Change legs. | Cues: quiet landing, hips back, chest up. | Ages 12-18",
+"PuS_5iDVMA0": "Setup: teams of about 5, one ball per team, players spaced from baseline to baseline (baselines, free-throw lines, halfway). | How: sprint to the next teammate and tag them to go. After two sprints each, do two side-shuffle rounds (one facing each way), then one round dribbling. | Ages 9-11",
+"1b2BtoW0Ouo": "Setup: players along the baseline, coach at halfway. | How: hopscotch up the court and back, going one foot, two feet, other foot, two feet. | Cues: quiet, controlled landings. | Variation: play it as red light, green light. | Ages 9-11",
+"zGd3FEuPtxY": "Setup: pairs facing each other across a line, cones between pairs. | How: one player leads along the line (run, backpedal, shuffle, jump) and the partner copies. | Ages 8 and under",
+"X0ofzWjoJbk": "Equipment: 1-4 balls. | How: one tagger, with 1-4 rescuers who each dribble a ball. Tagged players freeze until a rescuer dribbles over and hands them the ball, then those two swap roles. Change the tagger about every minute. | Ages 8 and under",
+"1and9mtxngo": "Setup: players along the baseline, coach at halfway. | How: on the coach's whistle or clap, jump off and onto two feet, reaching halfway in as few jumps as possible. Come back hopping on alternate legs. | Cues: soft landings matter more than distance. | Ages 8 and under"
+};
